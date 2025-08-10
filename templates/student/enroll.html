@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Enroll in a Course</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('enroll_course') }}">
+                    <div class="mb-3">
+                        <label for="course_id" class="form-label">Select Course</label>
+                        <select class="form-select" id="course_id" name="course_id" required>
+                            <option value="">-- Select Course --</option>
+                            {% for course in courses %}
+                            <option value="{{ course._id }}">{{ course.name }} ({{ course.duration_days }} days)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="start_date" class="form-label">Start Date</label>
+                        <input type="date" class="form-control" id="start_date" name="start_date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enroll</button>
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default start date to today
+    document.getElementById('start_date').valueAsDate = new Date();
+</script>
+{% endblock %}
